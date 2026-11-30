@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages отдаёт сайт из /dragon/, иначе ассеты уходят в 404
+  base: "/dragon/",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

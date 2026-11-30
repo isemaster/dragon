@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+/* Hero overlay layout only when the viewport is wide AND landscape enough for the dragon to sit beside the copy */
+@custom-variant desk (@media (min-width: 1024px) and (min-aspect-ratio: 5/4));
+
+/* ───────────── Fonts (Latin subsets, self-hosted so they inline into the build) ───────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jbm-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jbm-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ───────────── Theme: colours lifted from the text ───────────── */
+@theme {
+  --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0d0b09;
+  --color-ink-2: #131009;
+  --color-ink-3: #1b1712;
+  --color-ink-4: #25201a;
+  --color-oxide: #1e2a22;
+  --color-oxide-2: #2b3a2f;
+  --color-verdigris: #6f8f78;
+  --color-bronze: #a9783e;
+  --color-bronze-deep: #6b4521;
+  --color-sheen: #d9b26a;
+  --color-gold: #efd9a2;
+  --color-membrane: #7a1e1a;
+  --color-ember: #c4532f;
+  --color-amber: #e39b2d;
+  --color-cream: #ede3cf;
+  --color-haze: #e9e5dd;
+  --color-haze-2: #ddd6ca;
+  --color-sand: #cbbca3;
+  --color-dust: #9a8f7f;
+  --color-stone: #5f574c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-sheen);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sheen);
+    outline-offset: 3px;
+  }
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+  .font-serif {
+    font-optical-sizing: auto;
+  }
+}
+
+/* ───────────── Film grain ───────────── */
+.grain {
+  position: fixed;
+  inset: -100%;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.4s steps(5) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ───────────── Bronze typography ───────────── */
+.gild {
+  background-image: linear-gradient(100deg, #9a6a34 0%, #efd59a 28%, #b8843f 52%, #f3dfaa 72%, #a87538 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-bronze-ink {
+  background-image: linear-gradient(100deg, #4e2f10 0%, #9a6326 38%, #5c3a17 66%, #8a5a2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-accent {
+  background-image: linear-gradient(100deg, #9a6a34 0%, #efd59a 28%, #b8843f 52%, #f3dfaa 72%, #a87538 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .hero-accent {
+    background-image: linear-gradient(100deg, #4a2c0e 0%, #94602a 40%, #5a3816 68%, #84552a 100%);
+  }
+}
+
+/* On-load rise for above-the-fold copy */
+.rise {
+  animation: rise 1.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ───────────── Buttons ───────────── */
+.btn-bronze {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #140f0a;
+  background-image: linear-gradient(135deg, #f2dda6 0%, #d6aa5f 26%, #a9783e 54%, #cf9f58 78%, #7d5429 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 14px 34px -14px rgba(217, 178, 106, 0.55);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s;
+}
+.btn-bronze::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn-bronze:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 20px 44px -14px rgba(217, 178, 106, 0.7);
+}
+.btn-bronze:hover::after {
+  transform: translateX(130%);
+}
+.btn-ink {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #14110d;
+  color: var(--color-cream);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 34px -16px rgba(13, 11, 9, 0.7);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s;
+}
+.btn-ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(217, 178, 106, 0.35) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn-ink:hover {
+  transform: translateY(-1px);
+  background: #000;
+}
+.btn-ink:hover::after {
+  transform: translateX(130%);
+}
+
+/* ───────────── Scroll reveal ───────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ───────────── The breath ───────────── */
+.breathe {
+  animation: breathe 7.5s ease-in-out infinite;
+  transform-origin: 58% 62%;
+  will-change: transform;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  44% { transform: scale(1.017) translate3d(0, -0.35%, 0); }
+}
+.steam-puff {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.25) 38%, rgba(255, 255, 255, 0) 68%);
+  filter: blur(7px);
+  opacity: 0;
+  animation: steam 7.5s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes steam {
+  0%, 47% { opacity: 0; transform: translate(0, 0) scale(0.35); }
+  54% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(var(--sx, -80px), var(--sy, -30px)) scale(2.6); }
+}
+.chest-ripple {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%);
+  overflow: hidden;
+}
+.chest-ripple::before {
+  content: "";
+  position: absolute;
+  inset: -30% 0;
+  background: linear-gradient(0deg, transparent 0%, rgba(255, 232, 180, 0) 38%, rgba(255, 232, 180, 0.95) 50%, rgba(255, 232, 180, 0) 62%, transparent 100%);
+  animation: ripple-up 7.5s ease-in-out infinite;
+}
+@keyframes ripple-up {
+  0% { transform: translateY(45%); opacity: 0; }
+  8% { opacity: 1; }
+  42% { transform: translateY(-45%); opacity: 0.9; }
+  50%, 100% { transform: translateY(-45%); opacity: 0; }
+}
+
+/* ───────────── Marquee ───────────── */
+.marquee {
+  animation: marquee 70s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ───────────── Anatomy spotlight (smoothly animated custom props) ───────────── */
+@property --hx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --hy {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+.spotlight {
+  background: radial-gradient(circle at var(--hx) var(--hy), rgba(13, 11, 9, 0) 0, rgba(13, 11, 9, 0) 60px, rgba(13, 11, 9, 0.58) 230px);
+  transition: --hx 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), --hy 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ───────────── Reading fill ───────────── */
+.ink-fill {
+  --p: 0;
+  --lit: #1a1511;
+  --dim: rgba(26, 21, 17, 0.2);
+  background-image: linear-gradient(180deg, var(--lit) 0%, var(--lit) calc(var(--p) * 100% - 7%), var(--dim) calc(var(--p) * 100% + 7%), var(--dim) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ink-fill { color: #1a1511; background: none; }
+}
+
+/* ───────────── Sun slider ───────────── */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: grab;
+}
+.range:active { cursor: grabbing; }
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e9e5dd 0%, #d9b26a 55%, #c4532f 100%);
+}
+.range::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e9e5dd 0%, #d9b26a 55%, #c4532f 100%);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -13px;
+  border: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fff8e4 0%, #f4c46e 45%, #c4532f 100%);
+  box-shadow: 0 0 0 5px rgba(244, 196, 110, 0.16), 0 0 28px 8px rgba(244, 170, 90, 0.5);
+}
+.range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fff8e4 0%, #f4c46e 45%, #c4532f 100%);
+  box-shadow: 0 0 0 5px rgba(244, 196, 110, 0.16), 0 0 28px 8px rgba(244, 170, 90, 0.5);
+}
+.range:focus-visible { outline: none; }
+.range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(244, 196, 110, 0.55), 0 0 28px 8px rgba(244, 170, 90, 0.6); }
+.range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(244, 196, 110, 0.55), 0 0 28px 8px rgba(244, 170, 90, 0.6); }
+
+/* ───────────── Misc ───────────── */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(217, 178, 106, 0.45), transparent);
+}
+.glass {
+  background: rgba(13, 11, 9, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.card-sheen {
+  background:
+    linear-gradient(165deg, rgba(217, 178, 106, 0.085), rgba(217, 178, 106, 0.015) 55%, rgba(217, 178, 106, 0.04)) padding-box,
+    linear-gradient(var(--card-bg, #131009), var(--card-bg, #131009)) padding-box,
+    linear-gradient(160deg, rgba(217, 178, 106, 0.45), rgba(217, 178, 106, 0.06) 42%, rgba(217, 178, 106, 0.22)) border-box;
+  border: 1px solid transparent;
+}
+
+/* italic gradient text: give the overhang room so background-clip doesn't shave the last glyph */
+.gild {
+  padding-right: 0.06em;
+  margin-right: -0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .breathe, .steam-puff, .chest-ripple::before, .marquee, .grain, .rise { animation: none !important; }
+  .steam-puff { opacity: 0.35; }
+}
